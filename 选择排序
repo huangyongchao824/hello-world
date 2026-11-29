@@ -1,1 +1,26 @@
-
+#include<stdio.h>
+int main(){
+	int arr[5];
+	int i,j,t,min_idx;
+//	循环输入 
+	for(i=0;i<5;i++){
+		scanf("%d",&arr[i]);
+	}
+//	开始排序 
+	for(i=0;i<4;i++){         //外层轮数 
+	        min_idx=i;
+		for(j=i+1;j<5;j++){   //内层相邻比较 
+			if(arr[j]<arr[min_idx]){
+				min_idx=j;
+			}
+		}
+		t=arr[i];
+		arr[i]=arr[min_idx];
+		arr[min_idx]=t;
+	}
+//	输出 
+	for(i=0;i<5;i++){
+		printf("%d ",arr[i]);
+	} 
+	return 0;
+}
