@@ -1,1 +1,33 @@
-
+//求两条对角线上数字的和 
+#include<stdio.h>
+int main(){
+	int arr[3][3];
+	 
+	int i,j,t=0,sum=0,total;
+// 循环输入 
+	for(i=0;i<3;i++){
+		for(j=0;j<3;j++){
+			scanf("%d",&arr[i][j]);
+		}
+	} 
+//	主对角线相加 
+	for(i=0;i<3;i++){
+		for(j=0;j<3;j++){
+			if(i==j){
+			t+=arr[i][j];
+		}
+		}
+	}
+//	副对角线相加 
+	for(i=0;i<3;i++){
+		for(j=0;j<3;j++){
+			if(i+j==2){
+			sum+=arr[i][j];
+		}
+		}
+	}
+//	减去重叠元素 
+	total=sum+t-arr[1][1];
+	printf("%d",total);
+	return 0;
+}
